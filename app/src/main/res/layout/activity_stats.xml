@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- activity_stats.xml -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#F0F4F8">
+
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="#1565C0"
+        android:theme="@style/ThemeOverlay.AppCompat.Dark"/>
+
+    <ScrollView android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:padding="16dp">
+
+            <Spinner android:id="@+id/spinnerMonth"
+                android:layout_width="match_parent" android:layout_height="52dp"
+                android:background="@drawable/spinner_background"
+                android:layout_marginBottom="16dp"/>
+
+            <TextView android:id="@+id/tvNoData"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="📊 No data for this month. Add some transactions!"
+                android:textSize="16sp" android:textColor="#757575"
+                android:layout_gravity="center" android:visibility="gone"
+                android:layout_marginTop="60dp"/>
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Income vs Expense" android:textSize="16sp" android:textStyle="bold"
+                android:textColor="#37474F" android:layout_marginBottom="8dp"/>
+
+            <com.github.mikephil.charting.charts.PieChart
+                android:id="@+id/pieChartIncomeExpense"
+                android:layout_width="match_parent" android:layout_height="300dp"
+                android:layout_marginBottom="16dp"/>
+
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Expense by Category" android:textSize="16sp" android:textStyle="bold"
+                android:textColor="#37474F" android:layout_marginBottom="8dp"/>
+
+            <com.github.mikephil.charting.charts.PieChart
+                android:id="@+id/pieChartCategories"
+                android:layout_width="match_parent" android:layout_height="300dp"/>
+
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Background circle -->
+    <path
+        android:fillColor="#1565C0"
+        android:pathData="M0,0 L108,0 L108,108 L0,108 Z"/>
+
+    <!-- Coin / rupee symbol -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,20 C38.536,20 26,32.536 26,48 C26,63.464 38.536,76 54,76 C69.464,76 82,63.464 82,48 C82,32.536 69.464,20 54,20 Z"/>
+
+    <!-- Rupee ₹ symbol inside -->
+    <path
+        android:fillColor="#1565C0"
+        android:pathData="M44,34 L64,34 L64,38 L56.5,38 C57.9,39.2 59,40.9 59.5,43 L64,43 L64,47 L59.8,47 C59,51.5 55.2,55 50,55 L46,55 L58,68 L52,68 L40,55 L40,51 L50,51 C53,51 55.5,49.3 56.8,47 L40,47 L40,43 L56.5,43 C55.8,40.7 53.7,39 51,39 L44,39 L44,34 Z"/>
+
+    <!-- Arrow up (growth indicator) -->
+    <path
+        android:fillColor="#4CAF50"
+        android:pathData="M54,80 L46,92 L62,92 Z"/>
+
+    <path
+        android:fillColor="#4CAF50"
+        android:pathData="M50,88 L50,100 L58,100 L58,88 Z"/>
+
+</vector>

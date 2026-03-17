@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    UPDATED AndroidManifest.xml
+    Add these changes to your existing manifest from the first project ZIP.
+
+    KEY ADDITIONS:
+    1. android.permission.INTERNET (required for Claude API calls)
+    2. AIPredictionActivity declaration
+
+    This is the complete updated manifest — replace your existing one.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.financeapp">
+
+    <!-- EXISTING permissions -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM"/>
+
+    <!-- NEW: Required for Claude AI API calls -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="FinanceApp"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.FinanceApp"
+        android:networkSecurityConfig="@xml/network_security_config">
+
+        <!-- EXISTING Activities -->
+        <activity android:name=".activities.LoginActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <activity android:name=".activities.RegisterActivity"    android:exported="false"/>
+        <activity android:name=".activities.DashboardActivity"   android:exported="false"/>
+        <activity android:name=".activities.AddTransactionActivity" android:exported="false"/>
+        <activity android:name=".activities.AccountsActivity"    android:exported="false"/>
+        <activity android:name=".activities.TransactionsActivity" android:exported="false"/>
+        <activity android:name=".activities.StatsActivity"       android:exported="false"/>
+        <activity android:name=".activities.SettingsActivity"    android:exported="false"/>
+
+        <!-- NEW: AI Prediction Activity -->
+        <activity android:name=".activities.AIPredictionActivity" android:exported="false"/>
+
+        <!-- Daily Reminder -->
+        <receiver android:name=".receivers.ReminderReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+            </intent-filter>
+        </receiver>
+
+    </application>
+</manifest>
